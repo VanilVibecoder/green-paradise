@@ -50,4 +50,6 @@
 
 ## Публикация
 
+Дополнение 29 ноября: кейс включён в визитку через [PR #12](https://github.com/VanilVibecoder/vanilvibecoder.github.io/pull/12), merge 896a214. В репозитории портфолио прошли format/lint/check/build, 3 unit-теста, 51 Playwright/axe-проверка и production audit без уязвимостей. [Deployment визитки](https://github.com/VanilVibecoder/vanilvibecoder.github.io/actions/runs/46256888826) завершён успешно. На публичном сайте проверены оба пути: главная / каталог сайтов → /sites/green-paradise/ → /green-paradise/, загрузка скриншотов и отсутствие неуспешных запросов ресурсов.
+
 GitHub Pages включён с build_type=workflow. Workflow проверяет типы, unit-тесты, сборку и браузерные сценарии Chromium, затем публикует dist из master. Публикация завершена успешно: https://github.com/VanilVibecoder/green-paradise/actions/runs/46255329047, исходный коммит f886289. Публичный адрес https://vanilvibecoder.github.io/green-paradise/ вернул HTTP 200. Все 12 браузерных проверок повторены на опубликованном сайте и прошли; файлы изображений, шрифтов и сценариев загружаются без ошибок. Результаты public-проверки — output/playwright/results.json, local-проверки — results-local.json.

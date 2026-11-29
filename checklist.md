@@ -37,6 +37,8 @@
 
 ## Готовый результат
 
+- [x] Добавить кейс на главную визитки, в каталог сайтов и на отдельную страницу портфолио: https://vanilvibecoder.github.io/sites/green-paradise/ (PR #12, commit 896a214).
+
 https://vanilvibecoder.github.io/green-paradise/
 
-Локальные отчёты и скриншоты — output/playwright; сводка — docs/verification.md. Описание для добавления в отдельный репозиторий портфолио — docs/portfolio-case.md. Собственный домен и приём реальных заявок в этот выпуск не входят.
+Локальные отчёты и скриншоты — output/playwright; сводка — docs/verification.md. Кейс уже добавлен в портфолио; описание и ссылка — docs/portfolio-case.md. Собственный домен и приём реальных заявок в этот выпуск не входят.
