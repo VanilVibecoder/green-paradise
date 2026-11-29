@@ -1,0 +1,22 @@
+---
+import GardenImage from './GardenImage.astro';
+import { gardens, plants } from '../data/gardens';
+const base = import.meta.env.BASE_URL;
+---
+<section id="gardens" class="projects section wrap" aria-labelledby="gardens-title">
+  <div class="section-heading"><h2 id="gardens-title">Разные сады.<br /><em>Одинаково ваши.</em></h2><p class="section-description">У каждого участка свой характер.<br />У каждого сада — своя история жизни.</p></div>
+  <div class="project-grid">{gardens.map((garden, index) => <article class:list={['project', { 'project-featured': index === 0 }]} aria-labelledby={`${garden.id}-title`}>
+    <div class="gallery" data-gallery={garden.id} data-title={garden.title}>
+      <div class="gallery-slides">{garden.views.map((view, viewIndex) => <figure data-slide={viewIndex}>
+        <GardenImage file={view.file} alt={view.alt} sizes={index === 0 ? '(min-width: 1400px) 1320px, 94vw' : '(min-width: 800px) 46vw, 94vw'} />
+        <figcaption class="fallback-caption">{view.caption}</figcaption>
+      </figure>)}</div>
+      {garden.id === 'natural' && <div class="plant-pins" hidden>{plants.map((plant, plantIndex) => <button type="button" class="plant-pin" style={`--x:${plant.x}%;--y:${plant.y}%`} aria-expanded="false" aria-controls={`plant-${plantIndex}`} data-plant={plantIndex} aria-label={`Узнать о посадках: ${plant.title}`}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.3" /></svg></button>)}</div>}
+      <div class="gallery-tools" hidden><button type="button" class="gallery-enlarge icon-button" aria-label={`Рассмотреть сад «${garden.title}» крупно`}><svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5" stroke="currentColor" stroke-width="1.5" /></svg></button><div class="gallery-pagination"><button type="button" class="icon-button gallery-prev" aria-label={`Предыдущее изображение сада «${garden.title}»`}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m11 4-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button><span class="gallery-count" aria-live="polite" aria-atomic="true">1 / 2</span><button type="button" class="icon-button gallery-next" aria-label={`Следующее изображение сада «${garden.title}»`}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button></div></div>
+    </div>
+    <div class="project-topline"><span>{garden.type}</span><span>{garden.area}</span></div>
+    <div class="project-description"><h3 id={`${garden.id}-title`}>{garden.title}</h3><div><p><strong>Задача.</strong> {garden.task}</p><p><strong>Решение.</strong> {garden.solution}</p></div></div>
+    {garden.id === 'natural' && <div class="plants"><p class="plant-hint" hidden>Коснитесь отметок на первом изображении — познакомьтесь с посадками.</p>{plants.map((plant, plantIndex) => <div id={`plant-${plantIndex}`} class="plant-description" data-plant-description={plantIndex}><h4>{plant.title}</h4><p>{plant.text}</p></div>)}</div>}
+  </article>)}</div>
+  <dialog class="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-top"><h3 id="lightbox-title">Сад</h3><button type="button" class="icon-button lightbox-close" aria-label="Закрыть изображение"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="m4 4 14 14M18 4 4 18" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button></div><img class="lightbox-image" src={`${base}images/family-1-1600.webp`} alt="" width="1672" height="941" loading="lazy" /><p class="lightbox-caption"></p></dialog>
+</section>

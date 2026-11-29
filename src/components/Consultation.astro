@@ -1,0 +1,15 @@
+---
+import Mark from './Mark.astro';
+---
+<section id="consultation" class="consultation section wrap" aria-labelledby="consultation-title"><div class="section-heading"><h2 id="consultation-title">Каким будет<br /><em>ваш сад?</em></h2><p class="section-description">Начните с пары слов об участке.<br />А мы поможем собрать картину.</p></div>
+<div class="consultation-grid"><div class="form-column"><p class="demo-note" id="demo-note">Это демонстрационная форма.<br />Данные никуда не отправляются.</p>
+<form id="consultation-form" novalidate aria-describedby="demo-note" autocomplete="off">
+  <div class="field"><label for="client-name">Как к вам обращаться <span>Обязательно</span></label><input id="client-name" type="text" maxlength="80" placeholder="Например, Анна" required aria-describedby="name-error" /><p id="name-error" class="field-error" hidden></p></div>
+  <div class="field"><label for="client-contact">Как с вами связаться <span>Обязательно</span></label><input id="client-contact" type="text" maxlength="160" placeholder="Телефон, почта или @telegram" required aria-describedby="contact-error" /><p id="contact-error" class="field-error" hidden></p></div>
+  <div class="field"><label for="client-description">Расскажите об участке <span>Необязательно</span></label><textarea id="client-description" rows="3" maxlength="1200" placeholder="Какой у вас участок? О чём мечтаете?"></textarea><p id="description-error" class="field-error" hidden></p></div>
+  <button id="assemble-card" type="button" class="button button-dark" disabled>Собрать карточку проекта</button><p class="form-footnote">Заявка демонстрационная и не отправляется.</p>
+  <noscript><p>Включите JavaScript, чтобы попробовать сборку карточки. Эта форма ничего не отправляет.</p></noscript>
+  <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+</form></div>
+<aside class="project-card" aria-labelledby="card-title"><div class="card-heading"><Mark /><span>Начало вашей истории</span></div><h3 id="card-title">Ваш будущий сад</h3><div class="card-line"><span>Для кого</span><p id="card-name">Здесь появится ваше имя</p></div><div class="card-line"><span>На связи</span><p id="card-contact">Удобный вам способ связи</p></div><div class="card-line card-task"><span>Пожелания</span><p id="card-description">Терраса для долгих завтраков? Лужайка для игр? Место, где можно просто выдохнуть?</p></div><div class="card-bottom"><span class="card-status">Всё начинается с идеи</span><svg width="130" height="54" viewBox="0 0 130 54" fill="none" aria-hidden="true"><path d="M1 50c19-28 26 5 43-16s27 13 44-10 19 1 40-20M25 53c8-13 12-17 22-18m25 12c6-15 8-19 21-23" stroke="currentColor" stroke-width="1" /></svg></div></aside>
+</div></section>

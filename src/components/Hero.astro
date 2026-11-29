@@ -1,0 +1,12 @@
+---
+import GardenImage from './GardenImage.astro';
+---
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-intro"><h1 id="hero-title">Сад, в котором<br /><em>хочется остаться.</em></h1><div class="hero-copy"><p>Проектируем и создаём сады<br class="desktop-break" /> для жизни за городом.<br />В Москве и Подмосковье.</p><a class="button button-dark" href="#consultation">Обсудить участок</a></div></div>
+  <div class="hero-scene" data-hero>
+    <GardenImage file="family-1" alt="Залитый мягким светом сад: уютный дом, терраса под перголой и зелёная лужайка среди берёз" eager />
+    <div class="scene-note"><span class="scene-leaf" aria-hidden="true"><svg width="21" height="24" viewBox="0 0 21 24" fill="none"><path d="M5 20C1 9 8 3 18 2c2 11-3 16-13 18Zm0 0 8-11" stroke="currentColor" stroke-width="1.3" /></svg></span>Больше жизни на свежем воздухе</div>
+    <button type="button" class="motion-toggle" aria-label="Остановить движение изображения" aria-pressed="false" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2" /></svg><span>Пауза</span></button>
+  </div>
+  <div class="hero-bottom"><span>Продуманный сад. Ваша жизнь в нём.</span><a href="#gardens">Познакомиться с садами<svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></a></div>
+</section>

@@ -1,0 +1,15 @@
+---
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Approach from '../components/Approach.astro';
+import Projects from '../components/Projects.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import Consultation from '../components/Consultation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+const base = import.meta.env.BASE_URL;
+const title = 'Зелёный Рай — сады для жизни в Москве и Подмосковье';
+const description = 'Проектирование и создание садов для частных домов. Индивидуальные решения, понятные этапы и внимание к вашему образу жизни.';
+---
+<!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#173d31" /><title>{title}</title><meta name="description" content={description} /><link rel="canonical" href="https://vanilvibecoder.github.io/green-paradise/" /><link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} /><link rel="preload" href={`${base}fonts/manrope-cyrillic.woff2`} as="font" type="font/woff2" crossorigin /><link rel="preload" href={`${base}fonts/lora-cyrillic.woff2`} as="font" type="font/woff2" crossorigin /><meta property="og:type" content="website" /><meta property="og:locale" content="ru_RU" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content="https://vanilvibecoder.github.io/green-paradise/" /><meta property="og:image" content="https://vanilvibecoder.github.io/green-paradise/images/family-1-1600.webp" /><meta name="twitter:card" content="summary_large_image" /></head><body id="top"><a class="skip-link" href="#main">Перейти к содержимому</a><Header /><main id="main"><Hero /><Approach /><Projects /><Services /><Process /><Consultation /></main><Footer /></body></html>
