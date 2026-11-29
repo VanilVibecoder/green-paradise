@@ -31,9 +31,17 @@ function initGalleries() {
   const closeButton = dialog?.querySelector<HTMLButtonElement>('.lightbox-close');
   let opener: HTMLButtonElement | null = null;
   if (dialog && closeButton) {
-    closeButton.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); opener?.focus(); });
+    const close = () => {
+      dialog.close();
+      document.body.classList.remove('dialog-open');
+      opener?.focus();
+    };
+    closeButton.addEventListener('click', close);
+    dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+    // Native close already restores focus. A delayed close event must not
+    // steal it back after the visitor has moved to another control.
+    dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); });
     dialog.addEventListener('keydown', event => {
       if (event.key === 'Tab') { event.preventDefault(); closeButton.focus(); }
     });

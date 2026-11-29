@@ -56,6 +56,21 @@ await run('gallery changes view and lightbox returns focus after Escape', async 
   assert.equal(await gallery.locator('.gallery-enlarge').evaluate(el => el === document.activeElement), true);
 });
 
+// Catches: a delayed dialog close event stealing focus from the next interaction.
+await run('closing a gallery does not steal subsequent keyboard focus', async () => {
+  await page.locator('[data-gallery="family"] .gallery-enlarge').click();
+  await page.evaluate(() => {
+    document.querySelector('dialog').close();
+    document.querySelector('[data-step="0"]').focus();
+  });
+  const focused = await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    return document.activeElement.id;
+  });
+  assert.equal(focused, 'step-tab-0');
+});
+
 await run('process tabs support keyboard and expose the associated result', async () => {
   const first = page.locator('[data-step="0"]');
   await first.focus({ timeout: 3000 });
