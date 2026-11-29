@@ -1,5 +1,11 @@
 # Происхождение изображений
 
+## Дополнительный общий вид семейного сада с высоты
+
+`assets/originals/family-aerial.png` создан встроенным imagegen с `family-1.png` как референсом. Используется на первом экране и первым видом семейного проекта. Исходный `family-1.png` сохранён как визуальный референс и иллюстрация этапа проектирования. Это отдельная генерация с другой точкой камеры, не обрезка исходника.
+
+Use case: photorealistic-natural. Supporting reference: the supplied picture establishes the EXACT existing family garden, its house, pergola, paths and planting. Create a new WIDE 16:9 architectural photograph from a TRUE HIGH DRONE CAMERA 22 METRES ABOVE THE GROUND, looking down at approximately 55 degrees. This is essential: show the whole plot and the HOUSE ROOF FROM ABOVE, the entire central lawn shape, the terrace and how the two curved light limestone paths connect. This must be visibly an aerial view, not a human eye level view. Preserve the same modest white plaster two-storey house with dark pitched roof and vertical warm oak facade/window accents in the upper right, the same vine-covered timber pergola with dining table adjacent to house, open oval-ish lawn in centre, curved pale paths bordering it, rich hydrangea/catmint and grass borders, birches and pines at perimeter. Frame the garden as a coherent 1000-square-metre private plot, surrounded by neighbouring woodland; keep house fully visible in right upper third. Same early summer, rich fresh greens, soft luminous late afternoon side light, natural shadows, photorealistic foliage. No new buildings, pool, people, vehicles, text, logos, labels, collage or watermark. Beautiful refined landscape architecture editorial image, not a 3D game. Camera elevation and readable overall site layout take priority.
+
 Вторые ракурсы создавались с соответствующим первым изображением как визуальным референсом. Это концептуальные AI-визуализации, не строительная документация.
 
 ## Точные промпты вторых ракурсов

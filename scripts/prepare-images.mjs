@@ -4,9 +4,11 @@ import path from 'node:path';
 
 await mkdir('public/images', { recursive: true });
 await mkdir('public/fonts', { recursive: true });
+const requested = new Set(process.argv.slice(2));
 for (const filename of await readdir('assets/originals')) {
   if (!filename.endsWith('.png')) continue;
   const id = path.basename(filename, '.png');
+  if (requested.size && !requested.has(id)) continue;
   for (const width of [640, 960, 1600]) {
     const source = sharp(`assets/originals/${filename}`).resize({ width, withoutEnlargement: true });
     await Promise.all([
