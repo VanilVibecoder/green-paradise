@@ -13,7 +13,9 @@ const run = async (name, action) => {
 };
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
+const failedResources = [];
 page.on('pageerror', error => errors.push(error.message));
+page.on('response', response => { if (response.status() >= 400) failedResources.push(`${response.status()} ${response.url()}`); });
 await page.goto(origin, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 
@@ -92,6 +94,13 @@ await run('responsive layouts do not overflow and mobile navigation works', asyn
       await page.locator('#navigation a[href="#services"]').click();
       assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
       assert.equal(await page.locator('[data-hero] picture').evaluate(el => getComputedStyle(el).animationName), 'none');
+      await page.locator('[data-gallery="natural"]').scrollIntoViewIfNeeded();
+      for (const pin of await page.locator('.plant-pin').all()) {
+        assert.equal(await pin.evaluate(el => {
+          const box = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+        }), true, 'plant pin is covered by another control');
+      }
     }
   }
 });
@@ -109,14 +118,31 @@ await run('all six views and content remain available without JavaScript; form c
   await context.close();
 });
 
+await run('text enlarged to 200 percent remains within a narrow viewport', async () => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
+  try {
+    const layout = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
+    assert.equal(layout.scroll <= layout.width, true, JSON.stringify(layout));
+  } finally {
+    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  }
+});
+
 if (process.env.CAPTURE === '1') {
   // One batched visual round, with fonts settled and ambient movement disabled.
   await page.goto(origin, { waitUntil: 'networkidle' });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [name, width, height] of [['desktop', 1440, 1000], ['mobile', 390, 844]]) {
     await page.setViewportSize({ width, height });
-    await page.evaluate(async () => { await document.fonts.ready; for (const image of document.images) image.loading = 'eager'; });
-    await page.waitForFunction(() => [...document.images].filter(el => el.offsetParent !== null).every(el => el.complete));
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      for (const image of document.images) image.loading = 'eager';
+      await Promise.all([...document.images].map(image => image.decode().catch(() => {})));
+    });
+    await page.waitForLoadState('networkidle');
+    await page.waitForFunction(() => [...document.images].filter(el => el.getBoundingClientRect().width > 0).every(el => el.complete && el.naturalWidth > 0));
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `${output}/${name}.png`, fullPage: true });
   }
@@ -129,6 +155,7 @@ await run('automated accessibility check reports no serious or critical violatio
   assert.deepEqual(audit.violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), []);
 });
 await run('no uncaught JavaScript errors', async () => assert.deepEqual(errors, []));
+await run('all requested local resources load successfully', async () => assert.deepEqual(failedResources, []));
 await writeFile(`${output}/results.json`, JSON.stringify(results, null, 2));
 await browser.close();
 if (results.some(r => !r.pass)) process.exitCode = 1;
